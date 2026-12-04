@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/lib/types";
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
@@ -10,7 +9,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div className="border-y border-[#DDD4C6] divide-y divide-[#DDD4C6]">
       {items.map((item, idx) => {
         const isOpen = openIdx === idx;
         return (
@@ -18,19 +17,21 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
             <button
               type="button"
               onClick={() => setOpenIdx(isOpen ? null : idx)}
-              className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-50/70 transition"
+              aria-expanded={isOpen}
+              className="w-full flex items-center justify-between gap-6 py-7 text-left group cursor-pointer"
             >
-              <span className="font-semibold text-slate-900 text-sm sm:text-base">
+              <span className="font-serif text-lg sm:text-xl font-normal text-[#231F1B] group-hover:text-[#9A6B42] transition leading-snug">
                 {item.question}
               </span>
-              <ChevronDown
-                className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              />
+              <span
+                aria-hidden="true"
+                className="font-serif text-2xl font-light text-[#9A6B42] shrink-0 w-7 text-center leading-none select-none"
+              >
+                {isOpen ? "−" : "+"}
+              </span>
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+              <div className="pb-7 pr-10 text-sm sm:text-[15px] text-[#6A6156] font-light leading-relaxed max-w-3xl">
                 {item.answer}
               </div>
             )}

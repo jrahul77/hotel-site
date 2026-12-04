@@ -1,13 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Star,
-  Layers,
-  Sparkles,
-  ShieldCheck,
-  Database,
-} from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { fetchHomepageData } from "@/lib/api";
 import { APP_CONFIG } from "@/lib/defaults";
 import { Navbar } from "@/components/Navbar";
@@ -17,167 +9,180 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const dynamic = "force-dynamic";
 
+function renderEditorialHeadline(title: string) {
+  const ampIndex = title.indexOf("&");
+  if (ampIndex === -1) return title;
+  const before = title.slice(0, ampIndex).trimEnd();
+  const after = title.slice(ampIndex + 1).trimStart();
+  return (
+    <>
+      {before}{" "}
+      <span className="italic font-normal text-[#9A6B42]">&amp;</span>{" "}
+      <span className="italic font-normal">{after}</span>
+    </>
+  );
+}
+
 export default async function HomePage() {
   const { cms, erp, connected, apiBaseUrl } = await fetchHomepageData();
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[#F7F3EC] text-[#231F1B]">
       <Navbar cms={cms} connected={connected} apiBaseUrl={apiBaseUrl} />
 
       <main className="flex-1">
-        {/* Hero Section (Backend-modifiable via Laravel Website CMS) */}
-        <section
-          className={`relative overflow-hidden bg-gradient-to-br ${APP_CONFIG.theme.heroBg} text-white`}
-        >
-          <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.35),transparent_55%)]" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
+        {/* Grand Centered Quiet-Luxury Editorial Hero */}
+        <section className="relative bg-[#F7F3EC] pt-24 pb-20 lg:pt-32 lg:pb-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="max-w-4xl mx-auto text-center space-y-8">
               {cms.hero_badge && (
-                <div
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border ${APP_CONFIG.theme.badgeDark}`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {cms.hero_badge}
+                <div className="inline-flex items-center justify-center gap-4">
+                  <span className="hidden sm:block w-10 h-px bg-[#9A6B42]/60" />
+                  <span className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42] font-medium">
+                    {cms.hero_badge}
+                  </span>
+                  <span className="hidden sm:block w-10 h-px bg-[#9A6B42]/60" />
                 </div>
               )}
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
-                {cms.hero_title}
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[62px] font-normal tracking-[-0.015em] leading-[1.12] text-[#231F1B]">
+                {renderEditorialHeadline(cms.hero_title)}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-[#6A6156] font-light max-w-2xl mx-auto leading-relaxed">
                 {cms.hero_subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <Link
                   href={cms.hero_cta_link || "/contact"}
-                  className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold shadow-lg transition ${APP_CONFIG.theme.accentBg}`}
+                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-[2px] bg-[#231F1B] hover:bg-[#38312A] text-[#FCFBF8] text-[11px] uppercase tracking-[0.22em] font-medium transition"
                 >
-                  {cms.hero_cta_text || "Get Started"}
-                  <ArrowRight className="w-4 h-4" />
+                  {cms.hero_cta_text || "Reserve Your Stay"}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 {cms.hero_secondary_cta_text && (
                   <Link
                     href={cms.hero_secondary_cta_link || "#erp-showcase"}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur transition"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-[2px] border border-[#231F1B]/30 hover:border-[#9A6B42] text-[#231F1B] hover:text-[#9A6B42] bg-transparent text-[11px] uppercase tracking-[0.22em] font-medium transition"
                   >
                     {cms.hero_secondary_cta_text}
                   </Link>
                 )}
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/75">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Powered by Laravel ERP Backend
+              <div className="pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-[#6A6156]">
+                <span>Laravel ERP Connected</span>
+                <span className="text-[#DDD4C6]" aria-hidden="true">
+                  &bull;
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Admin-Editable CMS
+                <span>Admin-Editable CMS</span>
+                <span className="text-[#DDD4C6]" aria-hidden="true">
+                  &bull;
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Real-Time Contact Inbox Sync
-                </span>
+                <span>Direct Concierge Inbox</span>
               </div>
             </div>
 
-            {/* Live ERP Snapshot Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white/10 border border-white/15 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
-                <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                      Connected ERP Snapshot
-                    </div>
-                    <div className="text-lg font-bold text-white mt-0.5">{cms.site_name}</div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-white">
-                    <Database className="w-3.5 h-3.5" />
-                    {connected ? "Live API" : "Ready"}
+            {cms.hero_image_url ? (
+              <div className="mt-14 max-w-5xl mx-auto p-2.5 bg-[#FCFBF8] border border-[#DDD4C6] rounded-[2px]">
+                <img
+                  src={cms.hero_image_url}
+                  alt={cms.site_name}
+                  className="w-full h-64 sm:h-80 lg:h-[420px] object-cover rounded-[1px]"
+                />
+              </div>
+            ) : null}
+
+            {/* Estate Snapshot Horizontal Hairline-Divided 4-Column Bar */}
+            <div className="mt-16 lg:mt-20 bg-[#FCFBF8] border border-[#DDD4C6] rounded-[2px]">
+              <div className="px-6 sm:px-8 py-4 border-b border-[#DDD4C6] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42]">
+                    Estate Snapshot
+                  </span>
+                  <span className="text-[#DDD4C6]" aria-hidden="true">
+                    |
+                  </span>
+                  <span className="font-serif text-sm italic text-[#6A6156]">
+                    {cms.site_name}
                   </span>
                 </div>
-
-                {cms.hero_image_url ? (
-                  <img
-                    src={cms.hero_image_url}
-                    alt={cms.site_name}
-                    className="w-full h-44 object-cover rounded-2xl border border-white/15"
-                  />
-                ) : null}
-
-                <div className="grid grid-cols-2 gap-3">
-                  {(cms.stats_json || []).slice(0, 4).map((st, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl bg-black/20 border border-white/10 p-4"
-                    >
-                      <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                        {st.value}
-                        <span className="opacity-80">{st.suffix || ""}</span>
-                      </div>
-                      <div className="text-xs text-white/70 mt-1">{st.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-xl bg-black/20 border border-white/10 p-4 flex items-center justify-between gap-3 text-xs">
-                  <div className="text-white/80">
-                    Need to update this homepage copy? Edit directly in Laravel Admin &rarr; Website CMS.
-                  </div>
+                <div className="flex items-center gap-5 text-[11px] uppercase tracking-[0.18em]">
+                  <span className="inline-flex items-center gap-2 text-[#6A6156]">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        connected ? "bg-[#4C664E]" : "bg-[#9A6B42]/70"
+                      }`}
+                    />
+                    {connected ? "Live ERP" : "Preview"}
+                  </span>
                   <a
                     href={`${apiBaseUrl}/website-cms`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 font-bold text-white underline underline-offset-4"
+                    className="text-[#9A6B42] hover:text-[#231F1B] border-b border-[#9A6B42]/40 pb-0.5 transition"
                   >
                     Edit CMS
                   </a>
                 </div>
               </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#DDD4C6]">
+                {(cms.stats_json || []).slice(0, 4).map((st, idx) => (
+                  <div key={idx} className="px-6 sm:px-8 py-7 sm:py-8 text-center">
+                    <div className="font-serif text-3xl sm:text-4xl font-normal text-[#231F1B] tracking-tight">
+                      {st.value}
+                      {st.suffix && (
+                        <span className="text-[#9A6B42] font-light">{st.suffix}</span>
+                      )}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-[#6A6156] mt-2.5">
+                      {st.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Core Capabilities / Modules Grid (Backend-modifiable) */}
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-12">
-              <span
-                className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border mb-3 ${APP_CONFIG.theme.accentSoft}`}
-              >
-                <Layers className="w-3.5 h-3.5" /> Integrated ERP Modules
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        {/* Core Capabilities / Luxury Concierge Modules Grid */}
+        <section className="py-24 lg:py-32 bg-[#F7F3EC] border-t border-[#DDD4C6]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="max-w-3xl mb-16">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42] mb-4">
+                The Estate &amp; Concierge
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#231F1B] leading-[1.18]">
                 {cms.features_section_title}
               </h2>
-              <p className="text-base text-slate-600 mt-3 leading-relaxed">
+              <p className="text-base text-[#6A6156] font-light mt-4 leading-relaxed max-w-2xl">
                 {cms.features_section_subtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {(cms.features_json || []).map((feat, idx) => (
                 <div
                   key={idx}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between gap-4"
+                  className="bg-[#FCFBF8] border border-[#DDD4C6] hover:border-[#9A6B42]/60 rounded-[2px] p-8 sm:p-9 transition flex flex-col justify-between gap-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span
-                        className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-sm"
-                        style={{ backgroundColor: cms.primary_color || APP_CONFIG.theme.primaryHex }}
-                      >
-                        0{idx + 1}
+                    <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-[#DDD4C6]/70">
+                      <span className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42] font-medium">
+                        {String(idx + 1).padStart(2, "0")} &mdash;
                       </span>
                       {feat.badge && (
-                        <span
-                          className={`text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${APP_CONFIG.theme.accentSoft}`}
-                        >
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-[#6A6156]">
                           {feat.badge}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900">{feat.title}</h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#231F1B] leading-snug">
+                      {feat.title}
+                    </h3>
+                    <p className="text-sm text-[#6A6156] font-light mt-3 leading-relaxed">
                       {feat.description}
                     </p>
                   </div>
@@ -188,25 +193,26 @@ export default async function HomePage() {
         </section>
 
         {/* Live ERP Interactive Showcase Section */}
-        <section id="erp-showcase" className={`py-20 border-y border-slate-200/80 ${APP_CONFIG.theme.surfaceTint}`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <section
+          id="erp-showcase"
+          className="py-24 lg:py-32 bg-[#FCFBF8] border-y border-[#DDD4C6]"
+        >
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
               <div className="max-w-3xl">
-                <span
-                  className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border mb-3 ${APP_CONFIG.theme.accentSoft}`}
-                >
-                  <Database className="w-3.5 h-3.5" /> Connected Laravel ERP Data
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <div className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42] mb-4">
+                  Live Property Inventory
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#231F1B] leading-[1.18]">
                   {cms.showcase_title}
                 </h2>
-                <p className="text-base text-slate-600 mt-2.5 leading-relaxed">
+                <p className="text-base text-[#6A6156] font-light mt-4 leading-relaxed">
                   {cms.showcase_subtitle}
                 </p>
               </div>
-              <div className="text-xs text-slate-500">
-                API Endpoint:{" "}
-                <code className="bg-white border border-slate-200 px-2 py-1 rounded-md font-mono text-slate-700">
+              <div className="text-[11px] uppercase tracking-[0.16em] text-[#6A6156] shrink-0">
+                Live Feed:{" "}
+                <code className="font-mono normal-case tracking-normal text-xs bg-[#F7F3EC] border border-[#DDD4C6] px-2.5 py-1 rounded-[2px] text-[#231F1B]">
                   GET /api/public/erp-data
                 </code>
               </div>
@@ -216,105 +222,125 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* How Our ERP Workflow Delivers */}
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-                How We Deliver Seamless Results
+        {/* Unhurried 4-Column "The Guest Journey" on Warm Sand */}
+        <section className="py-24 lg:py-32 bg-[#EFE8DC] border-b border-[#DDD4C6]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42] mb-4">
+                The Guest Journey
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#231F1B]">
+                Unhurried Hospitality, <span className="italic">From First Inquiry</span>
               </h2>
-              <p className="text-slate-600 mt-2.5">
-                Every stage connects cleanly between this storefront and our {cms.site_name} backend operations.
+              <p className="text-sm sm:text-base text-[#6A6156] font-light mt-4 leading-relaxed">
+                Every stage connects effortlessly between this storefront and our {cms.site_name} estate operations.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
               {APP_CONFIG.workflowSteps.map((ws) => (
-                <div key={ws.step} className="rounded-2xl border border-slate-200 p-6 bg-slate-50/50">
-                  <div className={`text-3xl font-black opacity-30 ${APP_CONFIG.theme.accentText}`}>
-                    {ws.step}
+                <div key={ws.step} className="pt-6 border-t border-[#9A6B42]">
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42]">
+                    Step {ws.step}
                   </div>
-                  <h3 className="font-bold text-slate-900 text-base mt-3">{ws.title}</h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed">{ws.desc}</p>
+                  <h3 className="font-serif text-xl font-normal text-[#231F1B] mt-3 leading-snug">
+                    {ws.title}
+                  </h3>
+                  <p className="text-sm text-[#6A6156] font-light mt-3 leading-relaxed">
+                    {ws.desc}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Client Testimonials (Backend-modifiable) */}
+        {/* Intimate Deep Espresso Guestbook Section */}
         {(cms.testimonials_json || []).length > 0 && (
-          <section className="py-20 bg-slate-950 text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl mb-12">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-                  <ShieldCheck className="w-4 h-4" /> Verified Feedback
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                  Trusted by Clients & Stakeholders
+          <section className="py-24 lg:py-32 bg-[#231F1B] text-[#F7F3EC]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+              <div className="max-w-2xl mb-16">
+                <div className="text-[11px] uppercase tracking-[0.24em] text-[#C89B6E] mb-4">
+                  The Guestbook
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#FCFBF8] leading-[1.18]">
+                  Reflections From <span className="italic text-[#EFE8DC]">Our Guests</span>
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
                 {cms.testimonials_json.map((t, idx) => (
-                  <div
+                  <blockquote
                     key={idx}
-                    className="rounded-2xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between gap-6"
+                    className="border-t border-[#DDD4C6]/20 pt-8 flex flex-col justify-between gap-8"
                   >
-                    <div className="space-y-4">
-                      <div className="flex gap-1 text-amber-400">
+                    <div className="space-y-5">
+                      <div className="flex gap-1.5 text-[#C89B6E]">
                         {Array.from({ length: t.rating || 5 }).map((_, s) => (
-                          <Star key={s} className="w-4 h-4 fill-amber-400" />
+                          <Star key={s} className="w-3.5 h-3.5 fill-[#C89B6E]" />
                         ))}
                       </div>
-                      <p className="text-sm text-slate-200 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+                      <p className="font-serif italic text-lg text-[#EFE8DC] leading-relaxed font-normal">
+                        &ldquo;{t.quote}&rdquo;
+                      </p>
                     </div>
-                    <div className="pt-4 border-t border-white/10">
-                      <div className="font-bold text-white text-sm">{t.name}</div>
-                      <div className="text-xs text-slate-400">
-                        {t.role} · {t.organization}
+                    <footer className="pt-5 border-t border-[#DDD4C6]/15">
+                      <div className="text-sm font-medium tracking-[0.04em] text-[#FCFBF8]">
+                        {t.name}
                       </div>
-                    </div>
-                  </div>
+                      <div className="text-[11px] uppercase tracking-[0.18em] text-[#B7AEA2] mt-1">
+                        {t.role} &middot; {t.organization}
+                      </div>
+                    </footer>
+                  </blockquote>
                 ))}
               </div>
             </div>
           </section>
         )}
 
-        {/* FAQ Accordion (Backend-modifiable) */}
-        <section className="py-20 bg-slate-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
-              <p className="text-slate-600 mt-2">
-                Answers managed directly from our Laravel Website CMS.
+        {/* Minimalist Editorial FAQ Accordion */}
+        <section className="py-24 lg:py-32 bg-[#F7F3EC]">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="text-center mb-14">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42] mb-4">
+                Guest Information
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#231F1B]">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-sm text-[#6A6156] font-light mt-3">
+                Details curated and maintained directly via our Laravel Website CMS.
               </p>
             </div>
             <FaqAccordion items={cms.faq_json || []} />
           </div>
         </section>
 
-        {/* Bottom CTA Banner (Backend-modifiable) */}
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div
-              className={`rounded-3xl bg-gradient-to-r ${APP_CONFIG.theme.heroBg} text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl`}
-            >
-              <div className="max-w-2xl">
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        {/* Understated Warm Sand Double-Framed Reservation Salon CTA */}
+        <section className="pb-24 lg:pb-32 pt-4 bg-[#F7F3EC]">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="bg-[#EFE8DC] p-3.5 sm:p-5 border border-[#DDD4C6] rounded-[2px]">
+              <div className="border border-[#9A6B42]/40 px-6 py-14 sm:px-14 sm:py-20 text-center space-y-6">
+                <div className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42]">
+                  Private Reservations Salon
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#231F1B] leading-[1.18] max-w-2xl mx-auto">
                   {cms.cta_banner_title}
                 </h2>
-                <p className="text-white/80 mt-2 text-sm sm:text-base">
+                <p className="text-sm sm:text-base text-[#6A6156] font-light max-w-xl mx-auto leading-relaxed">
                   {cms.cta_banner_subtitle}
                 </p>
+                <div className="pt-3">
+                  <Link
+                    href={cms.cta_banner_button_link || "/contact"}
+                    className="inline-flex items-center gap-2.5 px-8 py-4 rounded-[2px] bg-[#231F1B] hover:bg-[#38312A] text-[#FCFBF8] text-[11px] uppercase tracking-[0.22em] font-medium transition"
+                  >
+                    {cms.cta_banner_button_text || "Contact Reservations"}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
-              <Link
-                href={cms.cta_banner_button_link || "/contact"}
-                className={`shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold shadow-lg transition ${APP_CONFIG.theme.accentBg}`}
-              >
-                {cms.cta_banner_button_text || "Contact Us"}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
         </section>

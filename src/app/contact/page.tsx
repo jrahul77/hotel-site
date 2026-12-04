@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Mail, Phone, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { fetchPageData } from "@/lib/api";
-import { APP_CONFIG } from "@/lib/defaults";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
@@ -12,75 +11,113 @@ export default async function ContactPage() {
   const { cms, connected, apiBaseUrl } = await fetchPageData("contact");
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#F7F3EC] text-[#231F1B]">
       <Navbar cms={cms} connected={connected} apiBaseUrl={apiBaseUrl} />
 
       <main className="flex-1">
-        <section className={`bg-gradient-to-br ${APP_CONFIG.theme.heroBg} text-white py-16`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span className={`inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border mb-3 ${APP_CONFIG.theme.badgeDark}`}>
-              Direct ERP Contact Desk
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        <section className="bg-[#F7F3EC] border-b border-[#DDD4C6] py-20 lg:py-24">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+            <div className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42] mb-4">
+              Direct Concierge &amp; Reservations Desk
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#231F1B] leading-[1.14]">
               Contact {cms.site_name}
             </h1>
-            <p className="text-white/80 mt-3 max-w-2xl text-base">
-              Submit your inquiry below — it is delivered straight to our Laravel ERP Admin Panel with a unique tracking reference.
+            <p className="text-base text-[#6A6156] font-light mt-4 max-w-2xl mx-auto leading-relaxed">
+              Submit your inquiry below &mdash; it is delivered straight to our Laravel ERP Admin Panel with a unique tracking reference.
             </p>
           </div>
         </section>
 
-        <section className="py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
-                <h2 className="text-lg font-bold text-slate-900">Reach Us Directly</h2>
-                <div className="space-y-4 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Mail className={`w-5 h-5 mt-0.5 shrink-0 ${APP_CONFIG.theme.accentText}`} />
+        <section className="py-16 lg:py-24">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-[#FCFBF8] rounded-[2px] border border-[#DDD4C6] p-7 sm:p-9 space-y-6">
+                <div className="border-b border-[#DDD4C6] pb-4">
+                  <div className="text-[11px] uppercase tracking-[0.22em] text-[#9A6B42] mb-1.5">
+                    At Your Service
+                  </div>
+                  <h2 className="font-serif text-2xl font-normal text-[#231F1B]">
+                    Reach Us Directly
+                  </h2>
+                </div>
+
+                <div className="space-y-5 text-sm">
+                  <div className="flex items-start gap-3.5">
+                    <Mail className="w-4 h-4 mt-1 shrink-0 text-[#9A6B42]" />
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Email</div>
-                      <a href={`mailto:${cms.contact_email}`} className="font-semibold text-slate-900 hover:underline">
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#6A6156]">
+                        Email
+                      </div>
+                      <a
+                        href={`mailto:${cms.contact_email}`}
+                        className="text-[#231F1B] hover:text-[#9A6B42] transition mt-0.5 inline-block break-all"
+                      >
                         {cms.contact_email}
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <Phone className={`w-5 h-5 mt-0.5 shrink-0 ${APP_CONFIG.theme.accentText}`} />
+
+                  <div className="flex items-start gap-3.5">
+                    <Phone className="w-4 h-4 mt-1 shrink-0 text-[#9A6B42]" />
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Phone</div>
-                      <div className="font-semibold text-slate-900">{cms.contact_phone}</div>
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#6A6156]">
+                        Telephone
+                      </div>
+                      <div className="text-[#231F1B] mt-0.5">{cms.contact_phone}</div>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <MapPin className={`w-5 h-5 mt-0.5 shrink-0 ${APP_CONFIG.theme.accentText}`} />
+
+                  <div className="flex items-start gap-3.5">
+                    <MapPin className="w-4 h-4 mt-1 shrink-0 text-[#9A6B42]" />
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Address</div>
-                      <div className="text-slate-700">{cms.contact_address}</div>
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#6A6156]">
+                        Address
+                      </div>
+                      <div className="text-[#6A6156] font-light mt-0.5 leading-relaxed">
+                        {cms.contact_address}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <Clock className={`w-5 h-5 mt-0.5 shrink-0 ${APP_CONFIG.theme.accentText}`} />
+
+                  <div className="flex items-start gap-3.5">
+                    <Clock className="w-4 h-4 mt-1 shrink-0 text-[#9A6B42]" />
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Operating Hours</div>
-                      <div className="text-slate-700">{cms.business_hours}</div>
+                      <div className="text-[10px] uppercase tracking-[0.2em] text-[#6A6156]">
+                        Operating Hours
+                      </div>
+                      <div className="text-[#6A6156] font-light mt-0.5">
+                        {cms.business_hours}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2">
-                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" /> Admin Panel Integration
+              <div className="bg-[#EFE8DC] rounded-[2px] border border-[#DDD4C6] p-6 space-y-2.5">
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#231F1B] font-medium">
+                  <ShieldCheck className="w-4 h-4 text-[#9A6B42]" /> Admin Panel Integration
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Messages submitted here POST to <code className="bg-slate-100 px-1.5 py-0.5 rounded font-mono">/api/public/contact</code> on the Laravel backend and appear immediately in the <strong>Contact Inquiries</strong> inbox inside the ERP Admin Panel.
+                <p className="text-xs text-[#6A6156] font-light leading-relaxed">
+                  Messages submitted here POST to{" "}
+                  <code className="bg-[#FCFBF8] border border-[#DDD4C6] px-1.5 py-0.5 rounded-[2px] font-mono text-[#231F1B]">
+                    /api/public/contact
+                  </code>{" "}
+                  on the Laravel backend and appear immediately in the{" "}
+                  <strong className="font-medium text-[#231F1B]">Contact Inquiries</strong>{" "}
+                  inbox inside the ERP Admin Panel.
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <Suspense fallback={<div className="bg-white rounded-2xl border border-slate-200 p-8 text-sm text-slate-500">Loading contact form...</div>}>
+              <Suspense
+                fallback={
+                  <div className="bg-[#FCFBF8] rounded-[2px] border border-[#DDD4C6] p-10 text-sm text-[#6A6156] font-light">
+                    Loading inquiry form...
+                  </div>
+                }
+              >
                 <ContactForm />
               </Suspense>
             </div>

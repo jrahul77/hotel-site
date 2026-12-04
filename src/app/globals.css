@@ -1,10 +1,35 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --color-limestone: #F7F3EC;
+  --color-ivory: #FCFBF8;
+  --color-sand: #EFE8DC;
+  --color-espresso: #231F1B;
+  --color-espresso-deep: #1B1815;
+  --color-bronze: #9A6B42;
+  --color-taupe: #6A6156;
+  --color-hairline: #DDD4C6;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #F7F3EC;
+    color: #231F1B;
   }
+
   body {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: #F7F3EC;
+    color: #231F1B;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   }
 }

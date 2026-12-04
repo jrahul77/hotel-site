@@ -1,6 +1,4 @@
-import { Shield } from "lucide-react";
 import { fetchPageData } from "@/lib/api";
-import { APP_CONFIG } from "@/lib/defaults";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
@@ -11,25 +9,27 @@ export default async function PrivacyPolicyPage() {
   const { cms, connected, apiBaseUrl } = await fetchPageData("privacy-policy");
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-[#F7F3EC] text-[#231F1B]">
       <Navbar cms={cms} connected={connected} apiBaseUrl={apiBaseUrl} />
 
       <main className="flex-1">
-        <section className={`bg-gradient-to-br ${APP_CONFIG.theme.heroBg} text-white py-14`}>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/80 mb-3">
-              <Shield className="w-4 h-4" /> Legal & Privacy Governance
+        <section className="bg-[#F7F3EC] border-b border-[#DDD4C6] py-20 lg:py-24">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+            <div className="text-[11px] uppercase tracking-[0.24em] text-[#9A6B42] mb-4">
+              Legal &amp; Privacy Governance
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold">Privacy Policy</h1>
-            <p className="text-white/80 mt-2 text-sm">
-              {cms.site_name} · Managed via Laravel Website CMS
+            <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#231F1B]">
+              Privacy Policy
+            </h1>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#6A6156] mt-4">
+              {cms.site_name} &middot; Managed via Laravel Website CMS
             </p>
           </div>
         </section>
 
-        <section className="py-12">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs">
+        <section className="py-16 lg:py-24">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="bg-[#FCFBF8] rounded-[2px] border border-[#DDD4C6] p-8 sm:p-14">
               <MarkdownRenderer content={cms.privacy_policy_content} />
             </div>
           </div>

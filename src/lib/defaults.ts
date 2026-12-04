@@ -7,14 +7,14 @@ export const APP_CONFIG = {
   frontendPort: 3006,
   navShowcaseLabel: "Rooms & Suites",
   theme: {
-  "heroBg": "from-[#1C1917] via-[#292524] to-[#44403C]",
-  "accentBg": "bg-amber-600 hover:bg-amber-700 text-white",
-  "accentText": "text-amber-700",
-  "accentSoft": "bg-amber-50 text-amber-900 border-amber-200",
-  "badgeDark": "bg-amber-400/15 text-amber-200 border-amber-400/30",
-  "surfaceTint": "bg-[#FAF7F2]",
-  "primaryHex": "#1C1917",
-  "accentHex": "#B45309"
+  "heroBg": "from-[#F7F3EC] via-[#F7F3EC] to-[#EFE8DC]",
+  "accentBg": "bg-[#231F1B] hover:bg-[#3A332C] text-[#FCFBF8]",
+  "accentText": "text-[#9A6B42]",
+  "accentSoft": "bg-[#EFE8DC] text-[#9A6B42] border-[#DDD4C6]",
+  "badgeDark": "bg-[#EFE8DC] text-[#9A6B42] border-[#DDD4C6]",
+  "surfaceTint": "bg-[#EFE8DC]",
+  "primaryHex": "#231F1B",
+  "accentHex": "#9A6B42"
 },
   inquiryTypes: [
   {

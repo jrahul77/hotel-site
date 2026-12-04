@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Lora, Montserrat } from "next/font/google";
 import "./globals.css";
 
-const fontSans = Plus_Jakarta_Sans({
+const lora = Lora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "thrumble.hotel — Luxury Hospitality, Boutique Stays & Property Management ERP",
-  description: "Explore our properties, inspect real-time room categories, amenities, and nightly tariffs, and send direct reservation inquiries \u2014 powered straight from thrumble.hotel ERP.",
+  description:
+    "Explore our properties, inspect real-time room categories, amenities, and nightly tariffs, and send direct reservation inquiries — powered straight from thrumble.hotel ERP.",
 };
 
 export default function RootLayout({
@@ -18,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${fontSans.className} bg-white text-slate-900 antialiased`}>
+    <html lang="en" className={`${lora.variable} ${montserrat.variable}`}>
+      <body className="font-sans bg-[#F7F3EC] text-[#231F1B] antialiased selection:bg-[#9A6B42]/20 selection:text-[#231F1B]">
         {children}
       </body>
     </html>
