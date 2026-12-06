@@ -120,10 +120,10 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
               <div className="pt-6 border-t border-[#DDD4C6] flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <div className="text-[10px] uppercase tracking-[0.22em] text-[#6A6156]">
-                    Direct Nightly Tariff
+                    Direct Nightly Rate
                   </div>
                   <div className="font-serif text-2xl sm:text-3xl font-normal text-[#9A6B42] mt-1">
-                    ₹{Number(room.Price || 0).toLocaleString("en-IN")}
+                    ${Number(room.Price || 0).toLocaleString("en-US")}
                     <span className="font-sans text-xs font-light text-[#6A6156] ml-1.5">
                       / night
                     </span>

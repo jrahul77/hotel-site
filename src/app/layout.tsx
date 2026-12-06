@@ -20,7 +20,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "thrumble.hotel — Luxury Hospitality, Boutique Stays & Property Management ERP",
   description:
-    "Explore our properties, inspect real-time room categories, amenities, and nightly tariffs, and send direct reservation inquiries — powered straight from thrumble.hotel ERP.",
+    "Explore our boutique properties, inspect real-time room categories, amenities, and nightly rates, and send direct reservation inquiries — powered straight from thrumble.hotel ERP.",
 };
 
 export default function RootLayout({
