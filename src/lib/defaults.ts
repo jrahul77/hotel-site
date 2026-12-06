@@ -1,8 +1,15 @@
 import type { CmsContent } from "./types";
 
+export const BRAND_LOGO_TEXT =
+  process.env.NEXT_PUBLIC_LOGO_TEXT?.trim() || "ThemeStacker Hotel";
+
+export const FOOTER_CREDITS =
+  process.env.NEXT_PUBLIC_FOOTER_CREDITS?.trim() || "Copyright ThemeStacker";
+
 export const APP_CONFIG = {
   slug: "hotel",
-  brand: "thrumble.hotel",
+  brand: BRAND_LOGO_TEXT,
+  footerCredits: FOOTER_CREDITS,
   defaultApiUrl: "http://127.0.0.1:8006",
   frontendPort: 3006,
   navShowcaseLabel: "Rooms & Suites",
@@ -75,14 +82,14 @@ export const APP_CONFIG = {
 } as const;
 
 export const DEFAULT_CMS: CmsContent = {
-  "site_name": "thrumble.hotel",
+  "site_name": BRAND_LOGO_TEXT,
   "tagline": "Luxury Hospitality, Boutique Stays & Property Management ERP",
-  "logo_text": "thrumble.hotel",
+  "logo_text": BRAND_LOGO_TEXT,
   "announcement_bar": "Direct Booking Privilege: Complimentary Breakfast & Flexible Late Check-Out on Suite Reservations",
   "announcement_active": true,
   "hero_badge": "Signature Hospitality \u2022 Live Room Inventory ERP",
   "hero_title": "Timeless Comfort, Curated Suites & Effortless Hospitality",
-  "hero_subtitle": "Explore our boutique properties across Santa Barbara, Napa Valley, and Charleston — inspect real-time room categories, amenities, and nightly rates, and send direct reservation inquiries powered straight from thrumble.hotel ERP.",
+  "hero_subtitle": `Explore our boutique properties across Santa Barbara, Napa Valley, and Charleston — inspect real-time room categories, amenities, and nightly rates, and send direct reservation inquiries powered straight from ${BRAND_LOGO_TEXT} ERP.`,
   "hero_cta_text": "Inquire / Reserve Stay",
   "hero_cta_link": "/contact",
   "hero_secondary_cta_text": "Explore Rooms & Suites",
@@ -151,7 +158,7 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "showcase_title": "Live Rooms, Suites & Property Availability",
-  "showcase_subtitle": "Fetched directly from our thrumble.hotel Laravel ERP \u2014 filter by room type, compare AC, balcony, bathtub, and Wi-Fi amenities, and check live status.",
+  "showcase_subtitle": `Fetched directly from our ${BRAND_LOGO_TEXT} Laravel ERP \u2014 filter by room type, compare AC, balcony, bathtub, and Wi-Fi amenities, and check live status.`,
   "testimonials_json": [
     {
       "name": "Caroline & Scott Mitchell",
@@ -178,7 +185,7 @@ export const DEFAULT_CMS: CmsContent = {
   "faq_json": [
     {
       "question": "Are the rooms, amenities, and rates shown live from your hotel system?",
-      "answer": "Yes! Every property, room number, floor, category, amenity badge, nightly rate, and availability status loads live from thrumble.hotel ERP."
+      "answer": `Yes! Every property, room number, floor, category, amenity badge, nightly rate, and availability status loads live from ${BRAND_LOGO_TEXT} ERP.`
     },
     {
       "question": "How do I request a group booking or suite reservation?",
@@ -197,9 +204,9 @@ export const DEFAULT_CMS: CmsContent = {
   "cta_banner_subtitle": "Reach our Reservations & Concierge team for direct rates, executive stays, and event blocks.",
   "cta_banner_button_text": "Contact Reservations",
   "cta_banner_button_link": "/contact",
-  "about_title": "About thrumble.hotel",
+  "about_title": `About ${BRAND_LOGO_TEXT}`,
   "about_subtitle": "Refined boutique hospitality crafted around warmth, architectural calm, and effortless service.",
-  "about_story": "thrumble.hotel blends contemporary comfort with timeless hospitality traditions. Every suite, dining table, and front-desk touchpoint is harmonized through our Property Management ERP \u2014 ensuring accurate room availability, rapid guest requests, seamless room transfers, and transparent invoicing for leisure and corporate travelers alike.",
+  "about_story": `${BRAND_LOGO_TEXT} blends contemporary comfort with timeless hospitality traditions. Every suite, dining table, and front-desk touchpoint is harmonized through our Property Management ERP \u2014 ensuring accurate room availability, rapid guest requests, seamless room transfers, and transparent invoicing for leisure and corporate travelers alike.`,
   "mission": "To deliver restorative, memorable stays defined by genuine warmth, spotless design, and frictionless service.",
   "vision": "To be every discerning traveler's preferred sanctuary for both business journeys and celebratory getaways.",
   "values_json": [
@@ -238,9 +245,9 @@ export const DEFAULT_CMS: CmsContent = {
   "contact_address": "1180 Coast Village Road, Santa Barbara, CA 93108",
   "business_hours": "Front Desk & Reservations: Open 24\u00d77 (PST)",
   "map_embed_url": "",
-  "privacy_policy_content": "## 1. Guest Information We Collect\nWhen you submit a reservation inquiry or stay with thrumble.hotel, we collect your name, email address, phone number, stay dates, room preferences, and (at check-in) government-issued identification as required by local hospitality regulations.\n\n## 2. Use of Guest Information\nWe use your data to confirm bookings, personalize room preferences, process folios and Occupancy & Sales Tax invoices, and fulfill statutory guest register obligations.\n\n## 3. Data Protection & CCPA Rights\nGuest records, contact inquiries, and billing folios are stored inside our secure property management ERP with restricted staff access. We honor applicable US state privacy rights, including the California Consumer Privacy Act (CCPA).\n\n## 4. Third-Party Sharing\nWe do not sell guest profiles. Data is shared only with payment processors or regulatory agencies when mandated by law.\n\n## 5. Contact\nFor privacy inquiries or to update your guest preferences, contact reservations@thrumble-hotel.com.",
-  "terms_of_service_content": "## 1. Room Rates & Availability\nRoom categories, amenities, and nightly rates displayed on this site are in USD, fetched live from thrumble.hotel ERP, and exclude applicable Occupancy & Sales Taxes unless explicitly stated.\n\n## 2. Reservations & Cancellations\nInquiries submitted online are confirmed once our Reservations Desk issues a Booking Confirmation. Free cancellation applies up to 48 hours prior to check-in unless booked under a special non-refundable rate.\n\n## 3. Check-In Requirements\nValid government-issued photo ID (Passport, State Driver's License, or Real ID) and a major credit card for incidentals are mandatory for all adult guests at check-in.\n\n## 4. Property Guidelines\nGuests are expected to respect quiet hours, 100% non-smoking room designations, and property amenities.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of California, subject to the jurisdiction of state and federal courts in Santa Barbara County, California.",
-  "footer_description": "Boutique luxury hospitality & live property management powered by thrumble.hotel ERP.",
+  "privacy_policy_content": `## 1. Guest Information We Collect\nWhen you submit a reservation inquiry or stay with ${BRAND_LOGO_TEXT}, we collect your name, email address, phone number, stay dates, room preferences, and (at check-in) government-issued identification as required by local hospitality regulations.\n\n## 2. Use of Guest Information\nWe use your data to confirm bookings, personalize room preferences, process folios and Occupancy & Sales Tax invoices, and fulfill statutory guest register obligations.\n\n## 3. Data Protection & CCPA Rights\nGuest records, contact inquiries, and billing folios are stored inside our secure property management ERP with restricted staff access. We honor applicable US state privacy rights, including the California Consumer Privacy Act (CCPA).\n\n## 4. Third-Party Sharing\nWe do not sell guest profiles. Data is shared only with payment processors or regulatory agencies when mandated by law.\n\n## 5. Contact\nFor privacy inquiries or to update your guest preferences, contact reservations@thrumble-hotel.com.`,
+  "terms_of_service_content": `## 1. Room Rates & Availability\nRoom categories, amenities, and nightly rates displayed on this site are in USD, fetched live from ${BRAND_LOGO_TEXT} ERP, and exclude applicable Occupancy & Sales Taxes unless explicitly stated.\n\n## 2. Reservations & Cancellations\nInquiries submitted online are confirmed once our Reservations Desk issues a Booking Confirmation. Free cancellation applies up to 48 hours prior to check-in unless booked under a special non-refundable rate.\n\n## 3. Check-In Requirements\nValid government-issued photo ID (Passport, State Driver's License, or Real ID) and a major credit card for incidentals are mandatory for all adult guests at check-in.\n\n## 4. Property Guidelines\nGuests are expected to respect quiet hours, 100% non-smoking room designations, and property amenities.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of California, subject to the jurisdiction of state and federal courts in Santa Barbara County, California.`,
+  "footer_description": `Boutique luxury hospitality & live property management powered by ${BRAND_LOGO_TEXT} ERP.`,
   "social_links_json": {
     "linkedin": "https://linkedin.com/company/hotel-erp",
     "twitter": "https://x.com/hotel_erp",
@@ -262,7 +269,7 @@ export const FALLBACK_ERP: Record<string, any> = {
   "hotels": [
     {
       "id": 1,
-      "Name": "thrumble.hotel Santa Barbara Grand",
+      "Name": `${BRAND_LOGO_TEXT} Santa Barbara Grand`,
       "Title": "Flagship Coastal Sanctuary",
       "Email": "reservations@thrumble-hotel.com",
       "Address": "1180 Coast Village Road, Santa Barbara, CA 93108",

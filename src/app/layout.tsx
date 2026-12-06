@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Lora, Montserrat } from "next/font/google";
 import "./globals.css";
+import { BRAND_LOGO_TEXT } from "@/lib/defaults";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -18,9 +19,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.hotel — Luxury Hospitality, Boutique Stays & Property Management ERP",
+  title: `${BRAND_LOGO_TEXT} — Luxury Hospitality, Boutique Stays & Property Management ERP`,
   description:
-    "Explore our boutique properties, inspect real-time room categories, amenities, and nightly rates, and send direct reservation inquiries — powered straight from thrumble.hotel ERP.",
+    `Explore our boutique properties, inspect real-time room categories, amenities, and nightly rates, and send direct reservation inquiries — powered straight from ${BRAND_LOGO_TEXT} ERP.`,
 };
 
 export default function RootLayout({
