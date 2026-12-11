@@ -92,7 +92,7 @@ export function Navbar({
           </span>
 
           <a
-            href={apiBaseUrl}
+            href="https://hotel.themestacker.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#231F1B] hover:text-[#9A6B42] px-3.5 py-2.5 border border-[#DDD4C6] hover:border-[#9A6B42] bg-transparent rounded-[2px] transition"
@@ -140,7 +140,7 @@ export function Navbar({
           </div>
           <div className="pt-3 flex flex-col gap-3">
             <a
-              href={apiBaseUrl}
+              href="https://hotel.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full text-center px-4 py-3 text-[11px] uppercase tracking-[0.2em] border border-[#DDD4C6] text-[#231F1B] rounded-[2px]"

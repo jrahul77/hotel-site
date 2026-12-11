@@ -117,14 +117,6 @@ export default async function HomePage() {
                     />
                     {connected ? "Live ERP" : "Preview"}
                   </span>
-                  <a
-                    href={`${apiBaseUrl}/website-cms`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#9A6B42] hover:text-[#231F1B] border-b border-[#9A6B42]/40 pb-0.5 transition"
-                  >
-                    Edit CMS
-                  </a>
                 </div>
               </div>
 
