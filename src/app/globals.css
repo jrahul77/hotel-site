@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+  --font-serif: "Lora";
+  --font-sans: "Montserrat";
+}
+
+
 @theme inline {
   --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
